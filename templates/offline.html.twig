@@ -1,0 +1,26 @@
+{#- What the service worker shows in place of a page it couldn't load. It's fetched once, without
+    cookies, and kept: nothing here may depend on who is looking. The script and the styles are files,
+    not inline, so a Content-Security-Policy of 'self' allows them. -#}
+{% trans_default_domain 'StijnhauPwaBundle' %}
+{% set app_info = pwa_app() %}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>{{ 'offline.title'|trans }} - {{ app_info.name }}</title>
+        {{ pwa_head() }}
+        <link rel="stylesheet" href="{{ asset('@stijnhau/pwa-bundle/offline.css') }}">
+        <script src="{{ asset('@stijnhau/pwa-bundle/offline.js') }}" defer></script>
+    </head>
+    <body style="--background: {{ app_info.background_color }}; --accent: {{ app_info.theme_color }}">
+        <main>
+            <img src="{{ asset(app_info.icon) }}" alt="">
+            <h1>{{ 'offline.title'|trans }}</h1>
+            <p>{{ 'offline.text'|trans({'%app%': app_info.name}) }}</p>
+            {# An empty address is the one that failed. #}
+            <p><a href="">{{ 'offline.retry'|trans }}</a></p>
+        </main>
+    </body>
+</html>

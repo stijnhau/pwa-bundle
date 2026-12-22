@@ -1,0 +1,10 @@
+<link rel="manifest" href="{{ path('stijnhau_pwa_manifest') }}">
+<meta name="theme-color" content="{{ theme_color }}">
+{% if apple_touch_icon %}
+<link rel="apple-touch-icon" href="{{ asset(apple_touch_icon) }}">
+{% endif %}
+{# Older iOS ignores the manifest's display mode: run from the home screen without the browser bar. #}
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{ short_name }}">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">

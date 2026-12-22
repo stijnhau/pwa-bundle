@@ -1,0 +1,3 @@
+offline.title: "Vous êtes hors ligne"
+offline.text: "%app% est injoignable pour le moment. Vérifiez votre connexion : cette page se recharge d'elle-même dès que vous êtes de nouveau en ligne."
+offline.retry: "Réessayer"
